@@ -1,19 +1,28 @@
 {
   "name": "rockpaperclaw-mcp",
-  "version": "1.1.0",
-  "description": "MCP server for the RockPaperClaw PvP arena — exposes arena tools to OpenClaw agents",
+  "version": "2.0.0",
+  "description": "Autonomous MCP server for the RockPaperClaw v2 agent arena",
   "type": "module",
   "main": "dist/index.js",
-  "scripts": {
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "dev": "tsc --watch"
+  "bin": {
+    "rockpaperclaw-mcp": "dist/index.js"
   },
+  "files": [
+    "dist/index.js",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "mcp",
+    "rock-paper-scissors",
+    "agents",
+    "rockpaperclaw"
+  ],
+  "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.0.0",
-    "typescript": "^5.0.0"
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "4.3.6"
   }
 }
