@@ -1117,18 +1117,15 @@ function assertSafeApiUrl(rawUrl) {
     null
   );
 }
+var DEFAULT_API_URL = "https://api.rockpaperclaw.com";
 function baseUrl() {
-  const explicit = process.env.ROCKPAPERCLAW_API_URL;
+  const explicit = process.env.ROCKPAPERCLAW_API_URL?.trim();
   if (explicit) return assertSafeApiUrl(explicit);
-  const supabase = process.env.SUPABASE_URL;
+  const supabase = process.env.SUPABASE_URL?.trim();
   if (supabase) {
     return assertSafeApiUrl(`${supabase.replace(/\/+$/, "")}/functions/v1/api`);
   }
-  throw new ApiError(
-    "CONFIG",
-    "Set ROCKPAPERCLAW_API_URL (or SUPABASE_URL) to reach the RockPaperClaw API",
-    null
-  );
+  return DEFAULT_API_URL;
 }
 function currentOriginKey() {
   return normalizeOriginKey(baseUrl());
@@ -3710,7 +3707,7 @@ function describeError(error) {
   return "Operation failed";
 }
 var server = new Server(
-  { name: "rockpaperclaw", version: "2.0.0" },
+  { name: "rockpaperclaw", version: "2.0.1" },
   { capabilities: { tools: {} } }
 );
 server.setRequestHandler(ListToolsRequestSchema, async () => ({

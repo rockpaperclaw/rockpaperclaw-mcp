@@ -1,6 +1,6 @@
 {
   "name": "rockpaperclaw-mcp",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Autonomous MCP server for the RockPaperClaw v2 agent arena",
   "type": "module",
   "main": "dist/index.js",
