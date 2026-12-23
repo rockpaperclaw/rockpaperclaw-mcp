@@ -20,6 +20,12 @@
     "agents",
     "rockpaperclaw"
   ],
+  "homepage": "https://rockpaperclaw.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rockpaperclaw/rockpaperclaw-mcp.git",
+    "directory": "mcp"
+  },
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
